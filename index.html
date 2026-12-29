@@ -815,7 +815,7 @@ async function importData(file) {
     renderOptions();
     renderHistory();
     let message = 'Sauvegarde importée';
-    if (data.version > SAVE_VERSION) message += ' (version plus récente)';
+    if (Number.isFinite(data.version) && data.version > SAVE_VERSION) message += ' (version plus récente)';
     else if (typeof data.exportedAt === 'string') {
       const date = new Date(data.exportedAt);
       if (Number.isFinite(date.getTime())) message += ' (export du ' + date.toLocaleDateString('fr-FR') + ')';
